@@ -1,0 +1,31 @@
+# Random JS function generator
+import random, string
+
+def rand_name(prefix="fn", length=6):
+    return prefix + ''.join(random.choices(string.ascii_lowercase, k=length))
+
+def rand_params():
+    n = random.randint(0,3)
+    return [random.choice(['a','b','c','x','y','z']) + str(i) for i in range(n)]
+
+def rand_term(params):
+    if params and random.random() < 0.6:
+        return random.choice(params)
+    return str(random.randint(0, 99))
+
+def rand_op():
+    return random.choice([' + ', ' - ', ' * ', ' / '])
+
+def random_js_function():
+    name = rand_name("f_")
+    params = rand_params()
+    expr = rand_term(params)
+    for _ in range(random.randint(0,3)):
+        expr = f"({expr}{rand_op()}{rand_term(params)})"
+    params_str = ", ".join(params)
+    return f"function {name}({params_str}) {{\n    return {expr};\n}}"
+
+if __name__ == "__main__":
+    for _ in range(5):
+        print(random_js_function())
+        print() html>
